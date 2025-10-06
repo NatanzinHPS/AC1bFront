@@ -1,0 +1,24 @@
+<h1>Nossos Produtos</h1>
+
+@if (produtos.length === 0) {
+  <p>Nenhum produto disponível no momento</p>
+}
+
+<div class="grid">
+  @for (produto of produtos; track produto.id) {
+    <div class="produto">
+      <h3>{{ produto.nome }}</h3>
+      <p class="preco">R$ {{ produto.preco }}</p>
+      <p>{{ produto.descricao }}</p>
+      <p [ngClass]="produto.emEstoque ? 'em-estoque' : 'fora-estoque'">
+        {{ produto.emEstoque ? 'Em estoque' : 'Fora de estoque' }}
+      </p>
+      <button   
+        [routerLink]="['/produto-detalhe', produto.id]"
+        [disabled]="!produto.emEstoque"
+        [ngStyle]="{'background-color': produto.emEstoque ? 'blue' : 'gray'}">
+        Comprar
+      </button>
+    </div>
+  }
+</div>

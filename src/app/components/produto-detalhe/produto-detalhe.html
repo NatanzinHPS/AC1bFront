@@ -1,0 +1,31 @@
+<button routerLink="/produtos">← Voltar</button>
+
+@if (produto) {
+  <div class="detalhe">
+    <h1>{{ produto.nome }}</h1>
+    <p class="preco">R$ {{ produto.preco }}</p>
+    
+    <div>
+      <h3>Descrição</h3>
+      <p>{{ produto.descricao }}</p>
+    </div>
+    
+    <div>
+      <h3>Disponibilidade</h3>
+      <p [ngClass]="produto.emEstoque ? 'em-estoque' : 'fora-estoque'">
+        {{ produto.emEstoque ? 'Produto em estoque' : 'Produto indisponível' }}
+      </p>
+    </div>
+    <button 
+      [disabled]="!produto.emEstoque"
+      [ngStyle]="{'background-color': produto.emEstoque ? 'green' : 'red'}">
+      {{ produto.emEstoque ? 'Adicionar ao Carrinho' : 'Indisponível' }}
+    </button>
+  </div>
+}
+
+@if (!produto) {
+  <div>
+    <h1>Produto não encontrado</h1>
+  </div>
+}

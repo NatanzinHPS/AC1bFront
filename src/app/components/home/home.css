@@ -1,0 +1,13 @@
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+.banner {
+  background-color: #ff6b6b;
+  color: white;
+  padding: 40px;
+  text-align: center;
+}

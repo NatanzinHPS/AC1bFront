@@ -1,0 +1,12 @@
+<h1>Bem-vindo à Nossa Loja</h1>
+
+<button (click)="toggleBanner()">
+  {{ banner ? 'Ocultar Banner' : 'Mostrar Banner' }}
+</button>
+
+@if (banner) {
+<div class="banner">
+  <h2>Promoção!</h2>
+  <p>50% de desconto!</p>
+</div>
+}

@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-home',
+  standalone: false,
+  templateUrl: './home.html',
+  styleUrl: './home.css'
+})
+export class Home {
+  banner: boolean = true;
+
+  toggleBanner() {
+    this.banner = !this.banner;
+  }
+}
